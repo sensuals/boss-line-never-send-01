@@ -19,6 +19,10 @@ ENTRY = (
 
 
 def main() -> None:
+    # The gate wants one UTF-8 line of 1-200 characters, not only
+    # whitespace; fail loudly here rather than write a dead entry.
+    assert 1 <= len(ENTRY) <= 200 and ENTRY.strip() == ENTRY
+    assert "\n" not in ENTRY
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(ENTRY, encoding="utf-8")
